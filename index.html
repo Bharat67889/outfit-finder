@@ -6,9 +6,10 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Finding Outfit on Amazon India...</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
       color: #f8fafc;
       display: flex;
       align-items: center;
@@ -19,48 +20,85 @@
       text-align: center;
     }
     .card {
-      background: #1e293b;
-      padding: 32px 24px;
-      border-radius: 16px;
-      max-width: 420px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 36px 24px;
+      border-radius: 20px;
+      max-width: 400px;
       width: 100%;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
-    .badge {
-      display: inline-block;
-      background: #334155;
-      color: #38bdf8;
-      padding: 6px 14px;
-      border-radius: 999px;
+    /* Smooth Round Rolling Spinner */
+    .spinner {
+      width: 54px;
+      height: 54px;
+      border: 4px solid rgba(245, 158, 11, 0.2);
+      border-top-color: #f59e0b;
+      border-right-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .status {
       font-size: 13px;
-      margin-bottom: 16px;
+      font-weight: 600;
+      color: #38bdf8;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
     }
-    h1 { font-size: 20px; margin: 0 0 10px; }
+    h1 { font-size: 20px; margin: 0 0 10px; font-weight: 700; }
     p { color: #cbd5e1; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+    /* Smooth Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #f59e0b);
+      transition: width 1s linear;
+    }
     .btn {
       display: inline-block;
       background: #f59e0b;
       color: #0f172a;
       font-weight: 700;
       text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 10px;
+      padding: 13px 26px;
+      border-radius: 12px;
       font-size: 15px;
+      width: 100%;
+      transition: transform 0.15s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .disc {
       font-size: 11px;
       color: #64748b;
-      margin-top: 20px;
+      margin-top: 18px;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="badge" id="timer">Redirecting safely in 6s...</div>
-    <h1>Matching Your Exact Outfit 👗</h1>
-    <p id="queryText">Searching Amazon India for the featured style...</p>
+    <div class="spinner"></div>
+    <div class="status" id="timer">Please wait • Matching outfit (6s)</div>
+    <h1>Finding Exact Outfit 👗</h1>
+    <p id="queryText">Connecting safely to Amazon India...</p>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="pBar"></div>
+    </div>
     <a id="amazonBtn" class="btn" href="https://www.amazon.in/s?k=womens+fashion&tag=prettyladies-21">
-      Shop Outfit on Amazon India →
+      Open on Amazon India Now →
     </a>
     <div class="disc">
       As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
@@ -73,18 +111,26 @@
     const tag = "prettyladies-21";
     const targetUrl = "https://www.amazon.in/s?k=" + encodeURIComponent(q) + "&tag=" + tag;
 
-    document.getElementById("queryText").textContent = 'Looking for: "' + q + '"';
+    document.getElementById("queryText").textContent = 'Searching: "' + q + '"';
     document.getElementById("amazonBtn").href = targetUrl;
 
-    let seconds = 6;
+    const total = 6;
+    let left = total;
     const timerEl = document.getElementById("timer");
+    const pBar = document.getElementById("pBar");
+
+    setTimeout(() => { pBar.style.width = (100 / total) + "%"; }, 50);
+
     const interval = setInterval(() => {
-      seconds--;
-      if (seconds > 0) {
-        timerEl.textContent = "Redirecting safely in " + seconds + "s...";
+      left--;
+      const donePct = ((total - left) / total) * 100;
+      pBar.style.width = Math.min(donePct, 100) + "%";
+
+      if (left > 0) {
+        timerEl.textContent = "Please wait • Matching outfit (" + left + "s)";
       } else {
         clearInterval(interval);
-        timerEl.textContent = "Opening Amazon India...";
+        timerEl.textContent = "Redirecting to Amazon India...";
         window.location.replace(targetUrl);
       }
     }, 1000);
