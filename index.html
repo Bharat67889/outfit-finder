@@ -4,56 +4,103 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Finding Outfit on Amazon India...</title>
+  <title>Curating Your Outfit • Style Edit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #fffaf8 0%, #fdf2f4 50%, #faf6f3 100%);
+      color: #1f191a;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      margin: 0;
       padding: 20px;
       text-align: center;
     }
     .card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      padding: 36px 24px;
-      border-radius: 18px;
-      max-width: 400px;
+      border: 1px solid #f3e4e7;
+      padding: 40px 28px 32px;
+      border-radius: 24px;
+      max-width: 410px;
       width: 100%;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 45px rgba(183, 110, 121, 0.10);
+    }
+    .brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #b76e79;
+      margin-bottom: 22px;
+    }
+    .loader-box {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 22px;
     }
     .spinner {
-      width: 50px;
-      height: 50px;
-      border: 4px solid #e2e8f0;
-      border-top-color: #ff9900;
+      width: 58px;
+      height: 58px;
+      border: 3px solid #f7e6e9;
+      border-top-color: #b76e79;
+      border-right-color: #d4a373;
       border-radius: 50%;
-      animation: spin 0.85s linear infinite;
-      margin: 0 auto 20px;
+      animation: spin 0.9s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+    }
+    .icon-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
     }
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
     .status {
+      display: inline-block;
+      background: #fdf2f4;
+      color: #9d4e5b;
       font-size: 12px;
-      font-weight: 700;
-      color: #d97706;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
     }
-    h1 { font-size: 20px; margin: 0 0 8px; font-weight: 700; color: #0f172a; }
-    p { color: #475569; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: #1f191a;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .query-pill {
+      background: #faf7f7;
+      border: 1px dashed #e6cfd3;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #5c4b4e;
+      margin: 14px 0 20px;
+      line-height: 1.45;
+    }
+    .query-pill span {
+      font-weight: 600;
+      color: #1f191a;
+    }
     .progress-wrap {
       width: 100%;
-      height: 6px;
-      background: #e2e8f0;
+      height: 5px;
+      background: #f5e6e8;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 22px;
@@ -61,42 +108,58 @@
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: #ff9900;
+      background: linear-gradient(90deg, #b76e79, #d4a373);
+      border-radius: 999px;
       transition: width 1s linear;
     }
     .btn {
-      display: inline-block;
-      background: #ffd814;
-      border: 1px solid #fcd200;
-      color: #0f172a;
-      font-weight: 700;
+      display: block;
+      background: #1f191a;
+      color: #ffffff;
+      font-weight: 600;
       text-decoration: none;
-      padding: 13px 26px;
+      padding: 14px 24px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 14.5px;
+      letter-spacing: 0.3px;
       width: 100%;
-      box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
+      box-shadow: 0 8px 20px rgba(31, 25, 26, 0.16);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: #362c2e; }
+    .btn:active { transform: scale(0.98); }
+    .trust {
+      font-size: 11.5px;
+      color: #8c7a7d;
+      margin-top: 14px;
     }
     .disc {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 18px;
+      font-size: 10.5px;
+      color: #a39396;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f5ecee;
       line-height: 1.4;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="spinner"></div>
-    <div class="status" id="timer">Please wait • Matching outfit (6s)</div>
-    <h1>Finding Exact Outfit 👗</h1>
-    <p id="queryText">Connecting safely to Amazon India...</p>
+    <div class="brand">✦ Women's Style Edit ✦</div>
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <div class="icon-center">👗</div>
+    </div>
+    <div class="status" id="timer">Matching look • Redirecting in 6s</div>
+    <h1>Curating Your Exact Outfit</h1>
+    <div class="query-pill" id="queryText">Finding best matches on Amazon India...</div>
     <div class="progress-wrap">
       <div class="progress-bar" id="pBar"></div>
     </div>
     <a id="amazonBtn" class="btn" href="https://www.amazon.in/s?k=womens+fashion&tag=prettyladies-21">
-      Open on Amazon India Now →
+      Shop This Look on Amazon →
     </a>
+    <div class="trust">Verified Amazon India Storefront • Safe Redirect</div>
     <div class="disc">
       As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
     </div>
@@ -108,7 +171,7 @@
     const tag = "prettyladies-21";
     const targetUrl = "https://www.amazon.in/s?k=" + encodeURIComponent(q) + "&tag=" + tag;
 
-    document.getElementById("queryText").textContent = 'Searching: "' + q + '"';
+    document.getElementById("queryText").innerHTML = 'Style Match: <span>"' + q.replace(/</g, "&lt;") + '"</span>';
     document.getElementById("amazonBtn").href = targetUrl;
 
     const total = 6;
@@ -124,10 +187,10 @@
       pBar.style.width = Math.min(donePct, 100) + "%";
 
       if (left > 0) {
-        timerEl.textContent = "Please wait • Matching outfit (" + left + "s)";
+        timerEl.textContent = "Matching look • Redirecting in " + left + "s";
       } else {
         clearInterval(interval);
-        timerEl.textContent = "Redirecting to Amazon India...";
+        timerEl.textContent = "Opening Amazon India...";
         window.location.replace(targetUrl);
       }
     }, 1000);
