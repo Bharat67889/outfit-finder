@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Finding Outfit on Amazon India...</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #1e293b;
+      padding: 32px 24px;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: #334155;
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 20px; margin: 0 0 10px; }
+    p { color: #cbd5e1; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+    .btn {
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .disc {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge" id="timer">Redirecting safely in 6s...</div>
+    <h1>Matching Your Exact Outfit 👗</h1>
+    <p id="queryText">Searching Amazon India for the featured style...</p>
+    <a id="amazonBtn" class="btn" href="https://www.amazon.in/s?k=womens+fashion&tag=prettyladies-21">
+      Shop Outfit on Amazon India →
+    </a>
+    <div class="disc">
+      As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get("q") || "womens fashion").trim();
+    const tag = "prettyladies-21";
+    const targetUrl = "https://www.amazon.in/s?k=" + encodeURIComponent(q) + "&tag=" + tag;
+
+    document.getElementById("queryText").textContent = 'Looking for: "' + q + '"';
+    document.getElementById("amazonBtn").href = targetUrl;
+
+    let seconds = 6;
+    const timerEl = document.getElementById("timer");
+    const interval = setInterval(() => {
+      seconds--;
+      if (seconds > 0) {
+        timerEl.textContent = "Redirecting safely in " + seconds + "s...";
+      } else {
+        clearInterval(interval);
+        timerEl.textContent = "Opening Amazon India...";
+        window.location.replace(targetUrl);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
