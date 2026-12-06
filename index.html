@@ -9,8 +9,8 @@
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-      color: #f8fafc;
+      background: #f8fafc;
+      color: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -20,21 +20,19 @@
       text-align: center;
     }
     .card {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       padding: 36px 24px;
-      border-radius: 20px;
+      border-radius: 18px;
       max-width: 400px;
       width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
-    /* Smooth Round Rolling Spinner */
     .spinner {
-      width: 54px;
-      height: 54px;
-      border: 4px solid rgba(245, 158, 11, 0.2);
-      border-top-color: #f59e0b;
-      border-right-color: #38bdf8;
+      width: 50px;
+      height: 50px;
+      border: 4px solid #e2e8f0;
+      border-top-color: #ff9900;
       border-radius: 50%;
       animation: spin 0.85s linear infinite;
       margin: 0 auto 20px;
@@ -43,20 +41,19 @@
       to { transform: rotate(360deg); }
     }
     .status {
-      font-size: 13px;
-      font-weight: 600;
-      color: #38bdf8;
-      letter-spacing: 0.4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d97706;
+      letter-spacing: 0.5px;
       margin-bottom: 8px;
       text-transform: uppercase;
     }
-    h1 { font-size: 20px; margin: 0 0 10px; font-weight: 700; }
-    p { color: #cbd5e1; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
-    /* Smooth Progress Bar */
+    h1 { font-size: 20px; margin: 0 0 8px; font-weight: 700; color: #0f172a; }
+    p { color: #475569; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
     .progress-wrap {
       width: 100%;
       height: 6px;
-      background: #334155;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 22px;
@@ -64,22 +61,22 @@
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #f59e0b);
+      background: #ff9900;
       transition: width 1s linear;
     }
     .btn {
       display: inline-block;
-      background: #f59e0b;
+      background: #ffd814;
+      border: 1px solid #fcd200;
       color: #0f172a;
       font-weight: 700;
       text-decoration: none;
       padding: 13px 26px;
-      border-radius: 12px;
+      border-radius: 999px;
       font-size: 15px;
       width: 100%;
-      transition: transform 0.15s ease;
+      box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
     }
-    .btn:active { transform: scale(0.98); }
     .disc {
       font-size: 11px;
       color: #64748b;
